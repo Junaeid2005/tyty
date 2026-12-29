@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-brand: #008F5A;
+  --color-emerald-brand-dark: #007549;
+  --color-obsidian: #101211;
+  --color-offwhite: #F7F7F4;
+  --color-surface: #FFFFFF;
+  --color-border-subtle: #E5E7E4;
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --emx-emerald: #008F5A;
+  --emx-black: #101211;
+  --emx-bg: #F7F7F4;
+  --emx-white: #FFFFFF;
+  --emx-border: #E5E7E4;
+  --emx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  font-family: "Archivo", system-ui, -apple-system, sans-serif;
+  background-color: var(--emx-bg);
+  color: var(--emx-black);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Archivo Variable Font Width Styles */
+.font-display-condensed {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-variation-settings: "wdth" 68, "wght" 800;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.font-nav-wide {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-variation-settings: "wdth" 112, "wght" 600;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.font-wordmark {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-variation-settings: "wdth" 122, "wght" 800;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.font-label {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-variation-settings: "wdth" 106, "wght" 500;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Metallic hanger rail — flat architectural sheen without decorative gradients */
+.metallic-rail {
+  height: 6px;
+  background: #c7cac6;
+  border-top: 1px solid #e7e9e6;
+  border-bottom: 1px solid #7d817d;
+}
+
+/* Natural subtle hanger swing */
+@keyframes hanger-sway {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(1.6deg); }
+  55% { transform: rotate(-1.1deg); }
+  80% { transform: rotate(0.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.hanger-item {
+  transform-origin: 50% 6px;
+  transition: transform 280ms var(--emx-ease), opacity 240ms var(--emx-ease);
+  will-change: transform, opacity;
+}
+
+.hanger-item:hover {
+  animation: hanger-sway 950ms ease-out 1;
+}
+
+.hanger-sway-active {
+  animation: hanger-sway 720ms ease-out 1;
+}
+
+/* Hide scrollbars cleanly for horizontal rails */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle horizontal bag fly indicator */
+@keyframes bag-fly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fly-x, 120px), var(--fly-y, -260px), 0) scale(0.35);
+  }
+}
+
+.bag-fly-particle {
+  animation: bag-fly 520ms var(--emx-ease) forwards;
+  pointer-events: none;
+}
+
+/* Visible accessible focus */
+:focus-visible {
+  outline: 2px solid #008F5A;
+  outline-offset: 2px;
+}
+
+/* Reduced motion support (both OS preference and user toggle) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduced-motion {
+  scroll-behavior: auto;
+}
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Studio image blending so #F7F7F4 shots melt cleanly onto off-white showroom */
+.garment-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Print layout for admin invoice / packing slip */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #101211 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

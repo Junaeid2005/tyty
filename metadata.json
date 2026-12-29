@@ -1,0 +1,6 @@
+{
+  "name": "Emerex",
+  "description": "Premium sportswear showroom and online store featuring matchday football jerseys, athletic kits, guest checkout, order tracking, and store management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

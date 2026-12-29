@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true && (
+          request.auth.token.email == 'junaeidshohan@gmail.com' ||
+          firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidImage() {
+      return request.resource.size < 8 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|jpg|png|webp|avif|svg\\+xml)');
+    }
+
+    match /products/{productId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isVerifiedAdmin() && isValidImage();
+    }
+
+    match /categories/{categoryId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isVerifiedAdmin() && isValidImage();
+    }
+
+    match /looks/{lookId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isVerifiedAdmin() && isValidImage();
+    }
+
+    match /banners/{allPaths=**} {
+      allow read: if true;
+      allow write: if isVerifiedAdmin() && isValidImage();
+    }
+
+    match /branding/{allPaths=**} {
+      allow read: if true;
+      allow write: if isVerifiedAdmin() && isValidImage();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

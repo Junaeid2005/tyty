@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Sportswear catalog product with variants, pricing in BDT, images, and merchandising flags.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "categoryId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "collectionId": { "type": "string", "maxLength": 128 },
+        "collectionName": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "material": { "type": "string", "maxLength": 300 },
+        "fit": { "type": "string", "maxLength": 160 },
+        "sizeGuide": { "type": "string", "maxLength": 1500 },
+        "price": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "showOnRail": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bestSelling": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "images": { "type": "array" },
+        "variants": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "categoryId", "categoryName", "price", "status", "images", "variants"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category such as Jerseys, Shorts, Training Kits, or Accessories.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 128, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "slug", "name", "sortOrder", "active"]
+    },
+    "Collection": {
+      "title": "Collection",
+      "description": "Curated sportswear capsule or seasonal collection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 128, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "season": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 500 },
+        "bannerImage": { "type": "string", "maxLength": 600 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "slug", "name", "featured", "sortOrder"]
+    },
+    "MatchdayLook": {
+      "title": "MatchdayLook",
+      "description": "Editorial lookbook pairing multiple existing catalog products with optional bundle discount.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "modelFrontImage": { "type": "string", "maxLength": 600 },
+        "modelBackImage": { "type": "string", "maxLength": 600 },
+        "productIds": { "type": "array" },
+        "bundleDiscountPercent": { "type": "number" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "title", "modelFrontImage", "productIds", "bundleDiscountPercent", "active", "sortOrder"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Full customer order containing delivery PII, immutable line-item snapshots, payment, Steadfast tracking, and status history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "emerexOrderId": { "type": "string", "maxLength": 40, "pattern": "^EMX-[0-9]{8}-[A-Z0-9]{4,8}$" },
+        "lookupHash": { "type": "string", "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "idempotencyKey": { "type": "string", "maxLength": 80 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "whatsapp": { "type": "string", "maxLength": 20 },
+        "district": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 400 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "instructions": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryZoneName": { "type": "string", "maxLength": 80 },
+        "deliveryCharge": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Refunded"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Order Received",
+            "Confirmed",
+            "Preparing",
+            "Ready for Courier",
+            "Handed to Courier",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "statusHistory": { "type": "array" },
+        "steadfastTrackingId": { "type": "string", "maxLength": 80 },
+        "internalNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "emerexOrderId",
+        "lookupHash",
+        "idempotencyKey",
+        "customerName",
+        "phone",
+        "district",
+        "city",
+        "address",
+        "items",
+        "subtotal",
+        "discount",
+        "deliveryZoneName",
+        "deliveryCharge",
+        "total",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "statusHistory"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free tracking projection keyed strictly by SHA-256(emerexOrderId:phoneLast10). Get-only, never listable.",
+      "type": "object",
+      "properties": {
+        "lookupHash": { "type": "string", "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "emerexOrderId": { "type": "string", "maxLength": 40, "pattern": "^EMX-[0-9]{8}-[A-Z0-9]{4,8}$" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Order Received",
+            "Confirmed",
+            "Preparing",
+            "Ready for Courier",
+            "Handed to Courier",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "statusHistory": { "type": "array" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["COD"] },
+        "steadfastTrackingId": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lookupHash", "emerexOrderId", "status", "statusHistory", "items", "total", "paymentMethod"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile private to the owning user or admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "whatsapp": { "type": "string", "maxLength": 20 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "linkedOrderIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "SavedAddress": {
+      "title": "SavedAddress",
+      "description": "Customer saved delivery address inside users/{uid}/addresses.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "maxLength": 60 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "district": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 400 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "isDefault": { "type": "boolean" }
+      },
+      "required": ["id", "label", "fullName", "phone", "district", "city", "address"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront configuration editable by admins.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 60 },
+        "logoUrl": { "type": "string", "maxLength": 600 },
+        "faviconUrl": { "type": "string", "maxLength": 600 },
+        "railKicker": { "type": "string", "maxLength": 120 },
+        "railHeadline": { "type": "string", "maxLength": 100 },
+        "looksHeadline": { "type": "string", "maxLength": 100 },
+        "contactPhone": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "deliveryPolicy": { "type": "string", "maxLength": 1500 },
+        "returnPolicy": { "type": "string", "maxLength": 1500 },
+        "steadfastTrackingUrl": { "type": "string", "maxLength": 300 },
+        "deliveryZones": { "type": "array" }
+      },
+      "required": ["brandName", "steadfastTrackingUrl", "deliveryZones"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional banner managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "maxLength": 160 },
+        "linkUrl": { "type": "string", "maxLength": 200 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" }
+      },
+      "required": ["id", "text", "active", "sortOrder"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-verified admin membership record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["owner", "admin"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront catalog; writable only by verified admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories; publicly readable, admin writable."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/Collection" },
+      "description": "Seasonal collections; publicly readable, admin writable."
+    },
+    "/looks/{lookId}": {
+      "schema": { "$ref": "#/entities/MatchdayLook" },
+      "description": "Matchday lookbook outfits; publicly readable, admin writable."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Slim announcement banners; publicly readable, admin writable."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store settings including delivery zones and Steadfast tracking URL."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private orders with delivery PII. Strictly guest/customer create with validation; admin read/list/update; owner read/list only."
+    },
+    "/order_tracking/{lookupHash}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "PII-free tracking record accessible only by exact SHA-256(orderId:phoneLast10) get. Never listable."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile restricted strictly to owner or admin."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/SavedAddress" },
+      "description": "Customer saved delivery addresses restricted strictly to owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Protected admin role lookup table. Never client-self-assignable."
+    }
+  }
+}
